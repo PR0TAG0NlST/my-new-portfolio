@@ -23,6 +23,7 @@ export const projects: Project[] = [
     featured: true,
     deviceType: "desktop",
     bgColor: "bg-linear-to-br from-violet-600/90 to-indigo-600/90",
+    screenshots: ["/assets/synapse.png"],
     category: "ai-ml",
   },
   {
@@ -33,6 +34,7 @@ export const projects: Project[] = [
     featured: true,
     deviceType: "desktop",
     bgColor: "bg-linear-to-br from-cyan-600/90 to-teal-600/90",
+    screenshots: ["/assets/face_detector.webp"],
     category: "ai-ml",
   },
   {
@@ -43,6 +45,7 @@ export const projects: Project[] = [
     featured: true,
     deviceType: "desktop",
     bgColor: "bg-linear-to-br from-amber-600/90 to-orange-600/90",
+    screenshots: ["/assets/NN-PID.png"],
     category: "hardware",
   },
   {
@@ -53,6 +56,7 @@ export const projects: Project[] = [
     featured: true,
     deviceType: "desktop",
     bgColor: "bg-linear-to-br from-emerald-600/90 to-green-600/90",
+    screenshots: ["/assets/Campus-connect.png"],
     category: "web",
   },
   // ─── Web Projects ──────────────────────────────────────────────────

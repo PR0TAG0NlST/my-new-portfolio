@@ -22,7 +22,7 @@ export default function ResumePage() {
               <span className="text-gradient-shimmer"><DescrambleText text="Resume" /></span>
             </h1>
             <a 
-              href="/assets/Resume_Redacted.pdf" 
+              href="/assets/Shubham_Resume.pdf" 
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 bg-indigo-500 hover:bg-indigo-600 text-white px-5 py-2.5 rounded-lg font-medium transition-colors shadow-lg shadow-indigo-500/20 text-sm"
@@ -34,7 +34,7 @@ export default function ResumePage() {
           
           <div className="group w-full h-[80vh] bg-white rounded-xl overflow-hidden shadow-2xl border border-(--card-border) hover:border-violet-500/50 hover:shadow-[0_0_30px_rgba(139,92,246,0.3)] transition-all duration-300">
             <iframe 
-              src="/assets/Resume_Redacted.pdf#toolbar=0" 
+              src="/assets/Shubham_Resume.pdf#toolbar=0" 
               className="w-full h-full border-none"
               title="Shubham Jha Resume"
             />

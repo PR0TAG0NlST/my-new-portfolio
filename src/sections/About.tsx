@@ -13,7 +13,7 @@ const TILE_IMAGES = {
   location:
     "/assets/India-Gate-Delhi-.jpg",
   mindset:
-    "/assets/resized-images/Web-Dev-New.png", // Web Dev image for Craft
+    "/assets/JSW-Plant.jpeg", // JSW Plant image for Craft
   default:
     "/assets/shubham.jpeg", // Default to selfie
 } as const;
@@ -29,7 +29,7 @@ export function About() {
     { src: "/assets/resized-images/Research Paper.png", label: "Research Paper" },
     { src: "/assets/resized-images/SaIon.png", label: "Salon" },
     { src: "/assets/resized-images/Salon.png", label: "Salon" },
-    { src: "/assets/resized-images/Web-Dev-New.png", label: "Web Dev" },
+    { src: "/assets/JSW-Plant.jpeg", label: "JSW Steel" },
     { src: "/assets/resized-images/Yoga.png", label: "Yoga" },
   ];
 

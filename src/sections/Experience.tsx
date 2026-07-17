@@ -15,6 +15,7 @@ interface ExperienceItem {
   icon: React.ElementType;
   accentColor: string;
   accentBg: string;
+  hoverClasses: string;
   category: "ai" | "hardware" | "achievement" | "software";
 }
 
@@ -34,6 +35,7 @@ const experiences: ExperienceItem[] = [
     icon: Brain,
     accentColor: "text-violet-400",
     accentBg: "bg-violet-500/10 border-violet-500/30",
+    hoverClasses: "hover:border-violet-500/50 hover:shadow-2xl hover:shadow-violet-500/40 hover:-translate-y-1",
     category: "ai",
   },
   {
@@ -49,8 +51,9 @@ const experiences: ExperienceItem[] = [
     ],
     tags: ["PLC", "SCADA", "Power Systems", "Automation"],
     icon: Cpu,
-    accentColor: "text-cyan-400",
-    accentBg: "bg-cyan-500/10 border-cyan-500/30",
+    accentColor: "text-violet-400",
+    accentBg: "bg-violet-500/10 border-violet-500/30",
+    hoverClasses: "hover:border-violet-500/50 hover:shadow-2xl hover:shadow-violet-500/40 hover:-translate-y-1",
     category: "hardware",
   },
   {
@@ -65,8 +68,9 @@ const experiences: ExperienceItem[] = [
     ],
     tags: ["JavaScript", "Algorithms", "Visualization", "Competition"],
     icon: Award,
-    accentColor: "text-emerald-400",
-    accentBg: "bg-emerald-500/10 border-emerald-500/30",
+    accentColor: "text-violet-400",
+    accentBg: "bg-violet-500/10 border-violet-500/30",
+    hoverClasses: "hover:border-violet-500/50 hover:shadow-2xl hover:shadow-violet-500/40 hover:-translate-y-1",
     category: "achievement",
   },
   {
@@ -81,8 +85,9 @@ const experiences: ExperienceItem[] = [
     ],
     tags: ["Agile", "SDLC", "System Design", "Backend"],
     icon: Briefcase,
-    accentColor: "text-amber-400",
-    accentBg: "bg-amber-500/10 border-amber-500/30",
+    accentColor: "text-violet-400",
+    accentBg: "bg-violet-500/10 border-violet-500/30",
+    hoverClasses: "hover:border-violet-500/50 hover:shadow-2xl hover:shadow-violet-500/40 hover:-translate-y-1",
     category: "software",
   },
 ];
@@ -96,13 +101,13 @@ export function Experience() {
     >
       <div className="absolute inset-0 -z-10 overflow-x-clip">
         <motion.div
-          className="absolute top-1/3 -right-1/4 h-96 w-96 rounded-full bg-cyan-500/10 blur-3xl"
-          animate={{ scale: [1, 1.15, 1], opacity: [0.2, 0.35, 0.2] }}
+          className="absolute top-1/3 -right-1/4 h-96 w-96 rounded-full bg-violet-500/20 blur-3xl"
+          animate={{ scale: [1, 1.15, 1], opacity: [0.2, 0.4, 0.2] }}
           transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
         />
         <motion.div
-          className="absolute bottom-1/4 -left-1/4 h-96 w-96 rounded-full bg-violet-500/10 blur-3xl"
-          animate={{ scale: [1.15, 1, 1.15], opacity: [0.35, 0.2, 0.35] }}
+          className="absolute bottom-1/4 -left-1/4 h-96 w-96 rounded-full bg-purple-500/20 blur-3xl"
+          animate={{ scale: [1.15, 1, 1.15], opacity: [0.4, 0.2, 0.4] }}
           transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 5 }}
         />
       </div>
@@ -144,7 +149,7 @@ export function Experience() {
                     </div>
 
                     {/* Card */}
-                    <div className="md:ml-16 rounded-2xl border border-(--card-border) bg-linear-to-br from-(--card) to-(--card-border) p-5 sm:p-6 transition-all duration-300 hover:border-violet-500/30 hover:shadow-lg hover:shadow-violet-500/5">
+                    <div className={`md:ml-16 rounded-2xl border border-(--card-border) bg-linear-to-br from-(--card) to-(--card-border) p-5 sm:p-6 transition-all duration-300 hover:shadow-lg ${exp.hoverClasses}`}>
                       {/* Mobile icon */}
                       <div className="md:hidden mb-3">
                         <div className={`inline-flex h-9 w-9 rounded-full ${exp.accentBg} border items-center justify-center`}>

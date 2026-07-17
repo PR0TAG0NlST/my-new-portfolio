@@ -11,6 +11,7 @@ interface CertItem {
   icon: React.ElementType;
   accentColor: string;
   accentBg: string;
+  hoverClasses: string;
   category: "hardware" | "ai-ml";
 }
 
@@ -19,16 +20,18 @@ const certifications: CertItem[] = [
     name: "PLC — Short Term Course (STC)",
     issuer: "College (5-day STC)",
     icon: Cpu,
-    accentColor: "text-cyan-400",
-    accentBg: "from-cyan-500/10 to-cyan-500/5 border-cyan-500/20",
+    accentColor: "text-violet-400",
+    accentBg: "bg-violet-500/10 border-violet-500/30",
+    hoverClasses: "hover:border-violet-500/50 hover:shadow-2xl hover:shadow-violet-500/40 hover:-translate-y-1",
     category: "hardware",
   },
   {
     name: "IoT — Short Term Course (STC)",
     issuer: "College (5-day STC)",
     icon: Cpu,
-    accentColor: "text-teal-400",
-    accentBg: "from-teal-500/10 to-teal-500/5 border-teal-500/20",
+    accentColor: "text-violet-400",
+    accentBg: "bg-violet-500/10 border-violet-500/30",
+    hoverClasses: "hover:border-violet-500/50 hover:shadow-2xl hover:shadow-violet-500/40 hover:-translate-y-1",
     category: "hardware",
   },
   {
@@ -36,53 +39,68 @@ const certifications: CertItem[] = [
     issuer: "Intel Certification",
     icon: Brain,
     accentColor: "text-violet-400",
-    accentBg: "from-violet-500/10 to-violet-500/5 border-violet-500/20",
+    accentBg: "bg-violet-500/10 border-violet-500/30",
+    hoverClasses: "hover:border-violet-500/50 hover:shadow-2xl hover:shadow-violet-500/40 hover:-translate-y-1",
     category: "ai-ml",
   },
   {
     name: "Prompt Engineering",
     issuer: "Amazon Web Services (AWS)",
     icon: Cloud,
-    accentColor: "text-amber-400",
-    accentBg: "from-amber-500/10 to-amber-500/5 border-amber-500/20",
+    accentColor: "text-violet-400",
+    accentBg: "bg-violet-500/10 border-violet-500/30",
+    hoverClasses: "hover:border-violet-500/50 hover:shadow-2xl hover:shadow-violet-500/40 hover:-translate-y-1",
     category: "ai-ml",
   },
   {
     name: "Building a ML Ready Organization",
     issuer: "Amazon Web Services (AWS)",
     icon: Cloud,
-    accentColor: "text-amber-400",
-    accentBg: "from-amber-500/10 to-amber-500/5 border-amber-500/20",
+    accentColor: "text-violet-400",
+    accentBg: "bg-violet-500/10 border-violet-500/30",
+    hoverClasses: "hover:border-violet-500/50 hover:shadow-2xl hover:shadow-violet-500/40 hover:-translate-y-1",
     category: "ai-ml",
   },
   {
     name: "Azure AI Essentials",
     issuer: "Microsoft & LinkedIn",
     icon: Shield,
-    accentColor: "text-blue-400",
-    accentBg: "from-blue-500/10 to-blue-500/5 border-blue-500/20",
+    accentColor: "text-violet-400",
+    accentBg: "bg-violet-500/10 border-violet-500/30",
+    hoverClasses: "hover:border-violet-500/50 hover:shadow-2xl hover:shadow-violet-500/40 hover:-translate-y-1",
     category: "ai-ml",
   },
   {
     name: "Software Engineering Simulation",
     issuer: "Accenture",
     icon: Code,
-    accentColor: "text-purple-400",
-    accentBg: "from-purple-500/10 to-purple-500/5 border-purple-500/20",
+    accentColor: "text-violet-400",
+    accentBg: "bg-violet-500/10 border-violet-500/30",
+    hoverClasses: "hover:border-violet-500/50 hover:shadow-2xl hover:shadow-violet-500/40 hover:-translate-y-1",
     category: "ai-ml",
   },
 ];
 
 export function Certifications() {
-  const hardwareCerts = certifications.filter((c) => c.category === "hardware");
-  const aimlCerts = certifications.filter((c) => c.category === "ai-ml");
-
   return (
     <section
       id="certifications"
       className="relative overflow-x-clip pt-0 pb-28"
       style={{ scrollMarginTop: "100px" }}
     >
+      <div className="absolute inset-0 -z-10 overflow-x-clip">
+        <motion.div
+          className="absolute top-1/4 -left-1/4 h-96 w-96 rounded-full bg-violet-500/20 blur-3xl"
+          animate={{ scale: [1, 1.2, 1], opacity: [0.2, 0.4, 0.2] }}
+          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+        />
+        <motion.div
+          className="absolute right-0 bottom-1/4 h-96 w-96 rounded-full bg-purple-500/20 blur-3xl"
+          animate={{ scale: [1.2, 1, 1.2], opacity: [0.4, 0.2, 0.4] }}
+          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: 4 }}
+        />
+      </div>
+
       <div className="section">
         <div className="mb-14 text-center">
           <span className="text-xs font-bold uppercase tracking-widest text-(--accent) sm:text-base">
@@ -94,73 +112,48 @@ export function Certifications() {
           </h2>
         </div>
 
-        <div className="mx-auto max-w-5xl space-y-8">
-          {/* Hardware / Industrial Training */}
-          <div>
-            <div className="flex items-center gap-3 mb-4">
-              <div className="h-8 w-8 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center">
-                <Cpu size={16} className="text-cyan-400" />
-              </div>
-              <h3 className="group cursor-default text-sm font-bold uppercase tracking-wider text-cyan-400">
-                <RollText>Hardware & Industrial Training</RollText>
-              </h3>
-            </div>
-            <div className="grid gap-3 sm:grid-cols-2">
-              {hardwareCerts.map((cert, index) => {
+        <div className="mx-auto max-w-3xl">
+          {/* Timeline line */}
+          <div className="relative">
+            {/* Vertical connector line */}
+            <div className="absolute left-[19px] top-2 bottom-2 w-px bg-gradient-to-b from-(--card-border) to-transparent hidden md:block" />
+
+            <div className="flex flex-col gap-6">
+              {certifications.map((cert, index) => {
                 const Icon = cert.icon;
                 return (
                   <motion.div
                     key={cert.name}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.4, delay: index * 0.1 }}
-                    className={`rounded-xl border bg-linear-to-br ${cert.accentBg} p-4 transition-all duration-300 hover:scale-[1.02] hover:shadow-lg group`}
+                    initial={{ opacity: 0, x: -30 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true, margin: "-50px" }}
+                    transition={{ duration: 0.5, delay: index * 0.1 }}
+                    className="relative group"
                   >
-                    <div className="flex items-start gap-3">
-                      <div className={`mt-0.5 shrink-0 h-9 w-9 rounded-lg bg-black/30 flex items-center justify-center`}>
+                    {/* Timeline dot */}
+                    <div className="absolute left-0 top-1/2 -translate-y-1/2 z-10 hidden md:flex">
+                      <div className={`h-10 w-10 rounded-full ${cert.accentBg} border flex items-center justify-center transition-all duration-300 group-hover:scale-110 group-hover:shadow-lg`}>
                         <Icon size={18} className={cert.accentColor} />
-                      </div>
-                      <div>
-                        <h4 className="text-sm font-bold text-(--foreground) leading-tight">{cert.name}</h4>
-                        <p className="text-xs text-(--muted) mt-1">{cert.issuer}</p>
                       </div>
                     </div>
-                  </motion.div>
-                );
-              })}
-            </div>
-          </div>
 
-          {/* AI/ML & Software Certifications */}
-          <div>
-            <div className="flex items-center gap-3 mb-4">
-              <div className="h-8 w-8 rounded-lg bg-violet-500/10 border border-violet-500/30 flex items-center justify-center">
-                <Brain size={16} className="text-violet-400" />
-              </div>
-              <h3 className="group cursor-default text-sm font-bold uppercase tracking-wider text-violet-400">
-                <RollText>AI/ML & Software Certifications</RollText>
-              </h3>
-            </div>
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {aimlCerts.map((cert, index) => {
-                const Icon = cert.icon;
-                return (
-                  <motion.div
-                    key={cert.name}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.4, delay: index * 0.08 }}
-                    className={`rounded-xl border bg-linear-to-br ${cert.accentBg} p-4 transition-all duration-300 hover:scale-[1.02] hover:shadow-lg group`}
-                  >
-                    <div className="flex items-start gap-3">
-                      <div className={`mt-0.5 shrink-0 h-9 w-9 rounded-lg bg-black/30 flex items-center justify-center`}>
-                        <Icon size={18} className={cert.accentColor} />
-                      </div>
-                      <div>
-                        <h4 className="text-sm font-bold text-(--foreground) leading-tight">{cert.name}</h4>
-                        <p className="text-xs text-(--muted) mt-1">{cert.issuer}</p>
+                    {/* Card */}
+                    <div className={`md:ml-16 rounded-2xl border border-(--card-border) bg-linear-to-br from-(--card) to-(--card-border) p-5 transition-all duration-300 hover:shadow-lg ${cert.hoverClasses}`}>
+                      <div className="flex items-center gap-4">
+                        {/* Mobile icon */}
+                        <div className="md:hidden">
+                          <div className={`inline-flex h-10 w-10 rounded-full ${cert.accentBg} border items-center justify-center`}>
+                            <Icon size={18} className={cert.accentColor} />
+                          </div>
+                        </div>
+
+                        {/* Content */}
+                        <div>
+                          <h3 className="text-base font-bold text-(--foreground) leading-tight">
+                            {cert.name}
+                          </h3>
+                          <p className="text-sm font-medium text-(--muted) mt-1">{cert.issuer}</p>
+                        </div>
                       </div>
                     </div>
                   </motion.div>
